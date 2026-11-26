@@ -72,11 +72,50 @@ Models: **fully open source**: Whisper `medium.en` for transcription, **Llama 3.
 
 </details>
 
+### Same meeting, OpenAI for the minutes (`USE_OPENAI_MINUTES = True`)
+
+<details>
+<summary><b>Generated minutes, excerpt</b> (full output is about 3 pages)</summary>
+
+> **Date:** Monday, October 9, 2017
+> **Location:** Denver City Council Chambers
+> **Attendees:** Council members Black, Clark, Espinosa, Flynn, Gilmore, Cashman, Kenich, Lopez, New, Ortega, Sussman, and Mr. President. Total present: 11 members (quorum achieved)
+>
+> **Discussion points (excerpt)**
+> - **Indigenous Peoples' Day Proclamation:** recognizes the tribes whose ancestral lands Denver is built on, including the Southern Ute, Ute Mountain Ute, Arapaho and Cheyenne peoples.
+> - **Councilman Lopez:** describes the day as a "day on" to address challenges such as poverty, housing and access to services.
+> - **Community event:** Councilman Clark invited the public to the first Halloween parade on Broadway, October 21, 2017, at 6 p.m.
+>
+> **Action items**
+>
+> | Action item | Owner | Notes |
+> |---|---|---|
+> | Transmit copies of the proclamation to the Denver American Indian Commission, Denver Public Schools and the Colorado Commission on Indian Affairs | Denver City Clerk | As mandated in the proclamation |
+> | Promote Confluence Week and support Indigenous-led events | Denver City Council and community partners | Ongoing collaboration |
+> | Support efforts to address Indigenous community challenges (poverty, housing, services) | Denver City Council | Implied in Councilman Lopez's remarks; no specific plan stated |
+> | Encourage public participation in the Broadway Halloween Parade on Oct 21 | Councilman Clark | Event planned, public invited |
+>
+> *Minutes prepared by: Not stated*
+
+</details>
+
+### Open source vs OpenAI
+
+| | Llama 3.2 3B (4-bit, free T4) | OpenAI chat model (API) |
+|---|---|---|
+| **Date** | "Monday, October 9th" | "Monday, October 9, 2017" |
+| **Attendees** | Names repeated in the list | Clean list, with quorum noted |
+| **Discussion points** | 4 general points | Grouped by topic and speaker, with specifics (tribes, dates, times) |
+| **Action items** | Mostly thanks or statements, not tasks | Real tasks in an owner/notes table, with implied items flagged as such |
+| **Missing info** | Not flagged | Writes "Not stated", following the grounding instruction |
+| **Cost and privacy** | Free; audio and text stay in your Colab | Paid per token; transcript is sent to OpenAI |
+
 ### Observations
 
 - The open-source pipeline correctly captured the date, location, attendees and the main motion (Proclamation 1127) with no API cost.
-- A 3B model sometimes lists statements or thanks as "action items", and the attendee list can repeat names. Switching `USE_OPENAI_MINUTES = True` gives tighter minutes.
-- Output varies between runs, because Llama's default generation settings use sampling (temperature). The screenshot above and this sample are from two different runs.
+- A 3B model sometimes lists statements or thanks as "action items", and the attendee list can repeat names. The OpenAI model produced much more structured minutes and followed the prompt's "Not stated" rule. **The trade-off is quality vs cost and privacy.**
+- Output varies between runs, because Llama's default generation settings use sampling (temperature). The screenshot above and the Llama sample are from two different runs.
+- Proper names can differ between runs ("Kniech" vs "Kenich"), so check names against the recording before sharing the minutes.
 
 ## Credits
 
