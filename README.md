@@ -8,6 +8,8 @@ Turn a meeting audio recording into structured meeting minutes: summary, discuss
 audio (.mp3) ──► Whisper (speech-to-text) ──► transcript ──► LLM (Llama 3.2 / GPT) ──► minutes (.md)
 ```
 
+![Gradio app: upload a meeting recording and get the minutes](assets/gradio_app.png)
+
 ## Features
 
 - **Two-model pipeline:** Whisper transcribes the audio, then an LLM writes the minutes
@@ -29,9 +31,52 @@ Python · Hugging Face Transformers · Whisper · Llama 3.2 · bitsandbytes (4-b
 4. Put your audio on Google Drive at `MyDrive/llms/denver_extract.mp3`, or change `AUDIO_PATH`.
 5. Set `USE_OPENAI_TRANSCRIBE` / `USE_OPENAI_MINUTES` in the Config cell and run all cells.
 
-## Sample data
+## Sample output
 
-Denver City Council meeting extract from the [MeetingBank](https://huggingface.co/datasets/huuuyeah/meetingbank) dataset.
+Input: a Denver City Council meeting extract from the [MeetingBank](https://huggingface.co/datasets/huuuyeah/meetingbank) dataset.
+Models: **fully open source**: Whisper `medium.en` for transcription, **Llama 3.2 3B Instruct (4-bit)** for the minutes, on a free Colab T4.
+
+<details open>
+<summary><b>Generated minutes</b> (unedited model output)</summary>
+
+> ### Denver City Council Meeting Minutes
+>
+> **Date:** Monday, October 9th
+> **Location:** Denver City Council Chambers
+> **Attendees:**
+> - Council Members: Black, Clark, Espinosa, Flynn, Gilmore, Cashman, Lopez, Ortega, Sussman, and Martella
+> - Madam Secretary
+> - Councilman Lopez
+> - Councilman Clark
+>
+> **Summary:**
+> The Denver City Council met to discuss and approve Proclamation 1127, an observance of the annual Indigenous Peoples Day in the City and County of Denver. The proclamation recognizes the cultural and foundational contributions of Indigenous people to Denver's history, past, present, future, and continues to promote education about these contributions.
+>
+> **Discussion Points:**
+> - The importance of recognizing Indigenous Peoples Day and the cultural contributions of Indigenous people to Denver's history
+> - The significance of the confluence of the South Platte River and Cherry Creek in Denver's history and the city's development
+> - The need for inclusivity and respecting all, including those who have been silenced or whose history has not been told
+> - The celebration of Indigenous Peoples Day as a way to promote education and awareness about Indigenous contributions to the city
+>
+> **Takeaways:**
+> - The proclamation recognizes the cultural and foundational contributions of Indigenous people to Denver's history
+> - The city's development is built upon the ancestral homelands of numerous Indigenous tribes
+> - Indigenous Peoples Day is celebrated as a way to promote education and awareness about Indigenous contributions to the city
+>
+> **Action Items:**
+> - Councilman Lopez to present the proclamation and artwork to the public
+> - Councilman Lopez to thank the artist and the Native American community for their contributions to the city
+> - Councilman Martella to be added as a co-sponsor of the proclamation
+> - Councilwoman Ortega to express solidarity with the resistance in protecting public lands
+> - Councilwoman Kniech to thank the artist for their beautiful and moving logo
+
+</details>
+
+### Observations
+
+- The open-source pipeline correctly captured the date, location, attendees and the main motion (Proclamation 1127) with no API cost.
+- A 3B model sometimes lists statements or thanks as "action items", and the attendee list can repeat names. Switching `USE_OPENAI_MINUTES = True` gives tighter minutes.
+- Output varies between runs, because Llama's default generation settings use sampling (temperature). The screenshot above and this sample are from two different runs.
 
 ## Credits
 
